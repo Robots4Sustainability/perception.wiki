@@ -15,8 +15,6 @@ To load a pre-configured layout, open RViz and load one of the `.rviz` files fro
 ```
 r4s/src/perception/perception/rviz/
 ├── final.rviz           # Combined view — all tasks
-├── place_object.rviz    # Table segmentation and placement zone
-└── pose_estimation.rviz # Object detection and pose markers
 ```
  
 Or load directly from the command line:
@@ -71,16 +69,5 @@ rviz2 -d $(ros2 pkg prefix perception)/share/perception/rviz/final.rviz
  
 ---
  
-## Suggested RViz Display Setup
- 
-For a general perception view, add these displays in RViz:
- 
-1. **Image** → `/annotated_images` — see YOLO detections overlaid on RGB
-2. **PointCloud2** → `/cropped_pointcloud` — cropped 3D region around detection
-3. **Axes / PoseStamped** → `/car/pose` or `/screw/pose` — 3D pose arrow
-4. **MarkerArray** → `/body_markers` — subdoor corner points
-5. **PointCloud2** → `/perception/debug/table_plane` — table surface
-6. **Marker** → `/perception/debug/viz_sphere` — placement sphere
- 
-Set the **Fixed Frame** to `eddie_base_footprint` when working with robot-frame poses, or `camera_color_optical_frame` for camera-frame visualizations.
+Set the **Fixed Frame** to `eddie_base_footprint` when working with robot-frame poses, or `camera_link` for camera-frame visualizations according to kortex_vision launch file if its set to eddie_camera_link_frame or camera_link frame.
  
