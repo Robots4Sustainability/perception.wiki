@@ -19,8 +19,7 @@ The pipeline exposes **6 tasks**, each triggered by name via the Brain Client or
  
 ## 1. Car Object Detection
  
-![Car Object Detection](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/car_object_detection.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
+<img width="800" alt="car_objects" src="https://github.com/user-attachments/assets/651bf091-4e48-43c3-a8e3-40b3de492144" />
  
 **Task name:** `car_objects`
  
@@ -45,8 +44,7 @@ ros2 run perception brain_client car_objects motor
  
 ## 2. Place Object
  
-![Place Object](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/place_object.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
+<img width="800" alt="place_object" src="https://github.com/user-attachments/assets/61d75867-e245-4810-9f84-c305e779b09a" />
  
 **Task name:** `place_object`
  
@@ -78,8 +76,7 @@ ros2 run perception brain_client place_object
  
 ## 3. Subdoor Poses
  
-![Subdoor Pose Estimation](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/subdoor_pose.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
+<img width="800" alt="subdoor" src="https://github.com/user-attachments/assets/5a1c98bf-aeaa-42f8-98b8-4c3f471c3a33" />
  
 **Task name:** `subdoor_pose`
  
@@ -107,22 +104,14 @@ ros2 run perception brain_client subdoor_pose
 ---
  
 ## 4. Screw Detection
- 
-![Screw Detection](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/screw_detection.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
+<img width="800" alt="screw" src="https://github.com/user-attachments/assets/ddf5a2e4-3443-4769-8a13-4905b08393cb" />
+<!-- <img width="800" alt="screw" src="https://github.com/user-attachments/assets/98238893-2f44-4ed8-8e1c-97ab7a824e5c" /> -->
  
 **Task name:** `detect_screws`
  
 Detects screws using a dedicated fine-tuned YOLOv8 model (low confidence threshold: 0.3) and estimates their 3D positions via point cloud cropping and PCA.
  
-**Nodes activated:** `yolo_screw_node` → `cr
-<img width="3333" height="996" alt="screwdriver" src="https://github.com/user-attachments/assets/68af5b52-cba0-458e-9bce-57aad7a0d2ec" />
-<img width="3343" height="1453" alt="car_objects" src="https://github.com/user-attachments/assets/651bf091-4e48-43c3-a8e3-40b3de492144" />
-<img width="1650" height="1091" alt="screw" src="https://github.com/user-attachments/assets/98238893-2f44-4ed8-8e1c-97ab7a824e5c" />
-<img width="3343" height="1504" alt="subdoor" src="https://github.com/user-attachments/assets/5a1c98bf-aeaa-42f8-98b8-4c3f471c3a33" />
-<img width="1610" height="897" alt="place_object" src="https://github.com/user-attachments/assets/61d75867-e245-4810-9f84-c305e779b09a" />
-<img width="778" height="576" alt="Table_height" src="https://github.com/user-attachments/assets/80a10c01-29f1-47dd-be18-7d7c7bfc6bf5" />
-![alt](url)opper_screw_node`
+**Nodes activated:** `yolo_screw_node` → `cr![alt](url)opper_screw_node`
  
 **Model:** Screw-specific fine-tuned weights, `conf_threshold: 0.3`
  
@@ -139,8 +128,7 @@ ros2 run perception brain_client detect_screws
  
 ## 5. Screwdriver Detection
  
-![Screwdriver Detection](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/screwdriver_detection.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
+<img width="800" alt="screwdriver" src="https://github.com/user-attachments/assets/68af5b52-cba0-458e-9bce-57aad7a0d2ec" />
  
 **Task name:** `detect_screwdriver`
  
@@ -168,9 +156,8 @@ ros2 run perception brain_client detect_screwdriver
  
 ## 6. Table Height
  
-![Table Height Estimation](https://raw.githubusercontent.com/Robots4Sustainability/perception/feat/vision-pipeline/results/table_height.png)
-<!-- Replace the above URL with the actual path to your uploaded screenshot -->
- 
+<img width="800" height="576" alt="Table_height" src="https://github.com/user-attachments/assets/80a10c01-29f1-47dd-be18-7d7c7bfc6bf5" />
+
 **Task name:** `table_height`
  
 Estimates the height of the table surface using RANSAC plane fitting on the 3D point cloud. The result is transformed into the robot's base frame (`eddie_base_footprint`) via TF2.
@@ -194,9 +181,3 @@ Table Pose Found: [x: 0.000, y: 0.000, z: 0.583 (Height)]
 ```bash
 ros2 run perception brain_client table_height
 ```
- 
----
- 
-## Timeout Behaviour
- 
-All tasks poll for results with a **15-second timeout** (150 × 100 ms polls). If no data arrives within this window, the task returns `success: false` with a timeout message. The dispatcher then deactivates all nodes it activated for that task.
