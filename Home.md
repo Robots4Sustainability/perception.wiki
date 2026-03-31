@@ -24,7 +24,7 @@ Welcome to the **Robots4Sustainability Perception** wiki. This repository provid
  
 ```bash
 # Terminal 1 — Launch all nodes
-ros2 launch perception action_launch.py input_source:=robot
+ros2 launch perception action_launch.py lazy_loading:=true
  
 # Terminal 2 — Trigger a task
 ros2 run perception brain_client <task_name>
