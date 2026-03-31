@@ -41,11 +41,9 @@ float32 time_elapsed
 ## Launching the Dispatcher
 
 ```bash
-# Terminal 1 — start all nodes and the dispatcher
-ros2 launch perception action_launch.py input_source:=robot
 
 # With lazy loading enabled (saves VRAM, slower per task)
-ros2 launch perception action_launch.py input_source:=robot lazy_loading:=true
+ros2 launch perception action_launch.py lazy_loading:=true
 ```
 
 ---
@@ -111,13 +109,59 @@ ros2 run perception brain_client subdoor_pose
 ---
 
 ## Raw Action Interface (without Brain Client)
-
-You can trigger tasks directly with the ROS 2 CLI for debugging:
-
+ 
+You can trigger any task directly from the terminal using the ROS 2 CLI — no need to run `brain_client.py`. This is useful for quick testing and debugging.
+ 
+The full goal structure is:
+```
+{task_name: '<task>', object_class: '<class_or_empty>', radius: 0.0}
+```
+ 
+Add `--feedback` to stream live phase updates from the dispatcher.
+ 
+### All 6 Tasks
+ 
 ```bash
+# Table Height
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'table_height', object_class: ''}" \
+  "{task_name: 'table_height', object_class: '', radius: 0.0}" \
+  --feedback
+ 
+# Screw Detection
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'detect_screws', object_class: '', radius: 0.0}" \
+  --feedback
+ 
+# Car Object Detection (any class)
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'car_objects', object_class: '', radius: 0.0}" \
+  --feedback
+ 
+# Car Object Detection (specific class)
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'car_objects', object_class: 'motor', radius: 0.0}" \
+  --feedback
+ 
+# Subdoor Pose Estimation
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'subdoor_pose', object_class: '', radius: 0.0}" \
+  --feedback
+ 
+# Screwdriver Detection
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'detect_screwdriver', object_class: '', radius: 0.0}" \
+  --feedback
+ 
+# Place Object (find safe placement zone)
+ros2 action send_goal /run_perception_pipeline \
+  my_robot_interfaces/action/RunVision \
+  "{task_name: 'place_object', object_class: '', radius: 0.7}" \
   --feedback
 ```
 
