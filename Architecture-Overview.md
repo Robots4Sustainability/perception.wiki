@@ -62,7 +62,7 @@ As shown in the pipeline diagram, there are 6 distinct tasks:
  
 ---
  
-## Lifecycle State Machine
+## Lifecycle State Machine (FIX THIS)
  
 Each managed node follows the standard ROS 2 lifecycle:
  
@@ -80,11 +80,6 @@ The dispatcher controls these transitions automatically based on the requested t
  
 ```
 perception/
-├── Feature_Readme/              # Per-feature documentation
-│   ├── Action_Server_Readme/
-│   ├── Table_Height_Readme/
-│   ├── Table_Segmentation_Readme/
-│   └── Tool_Detection/
 ├── r4s/src/
 │   ├── my_robot_interfaces/     # Custom ROS 2 action definition (RunVision.action)
 │   └── perception/
