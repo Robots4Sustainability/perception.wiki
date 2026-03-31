@@ -125,37 +125,31 @@ Add `--feedback` to stream live phase updates from the dispatcher.
 # Table Height
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'table_height', object_class: '', radius: 0.0}" \
+  "{task_name: 'table_height'}" \
   --feedback
  
 # Screw Detection
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'detect_screws', object_class: '', radius: 0.0}" \
-  --feedback
- 
-# Car Object Detection (any class)
-ros2 action send_goal /run_perception_pipeline \
-  my_robot_interfaces/action/RunVision \
-  "{task_name: 'car_objects', object_class: '', radius: 0.0}" \
+  "{task_name: 'detect_screws'}" \
   --feedback
  
 # Car Object Detection (specific class)
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'car_objects', object_class: 'motor', radius: 0.0}" \
+  "{task_name: 'car_objects', object_class: 'motor'}" \
   --feedback
  
 # Subdoor Pose Estimation
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'subdoor_pose', object_class: '', radius: 0.0}" \
+  "{task_name: 'subdoor_pose'}" \
   --feedback
  
 # Screwdriver Detection
 ros2 action send_goal /run_perception_pipeline \
   my_robot_interfaces/action/RunVision \
-  "{task_name: 'detect_screwdriver', object_class: '', radius: 0.0}" \
+  "{task_name: 'detect_screwdriver'}" \
   --feedback
  
 # Place Object (find safe placement zone)
