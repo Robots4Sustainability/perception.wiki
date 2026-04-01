@@ -51,10 +51,10 @@ ros2 run rmw_zenoh_cpp rmw_zenohd
 export RMW_IMPLEMENTATION=rmw_zenoh_cpp
  
 ros2 launch kinova_vision kinova_vision.launch.py \
-  device:=192.168.1.12 \
-  depth_registration:=true \
-  color_camera_info_url:=file:///home/mohsin/r4s/src/ros2_kortex_vision/launch/calibration/default_color_calib_1280x720.ini \
-  depth_camera_info_url:=file:///home/mohsin/r4s/src/ros2_kortex_vision/launch/calibration/default_depth_calib_480x270.ini
+    device:=192.168.1.12 \
+    depth_registration:=true \
+    color_camera_info_url:=file:///home/r4s/r4s-ws/src/ros2_kortex_vision/launch/calibration/default_color_calib_1280x720.ini \
+    depth_camera_info_url:=file:///home/r4s/r4s-ws/src/ros2_kortex_vision/launch/calibration/default_depth_calib_480x270.ini
 ```
  
 > **Resolution errors?** Log into the arm's admin portal at `192.168.1.1X` → Camera Settings → set calibration to `1280x720`.
