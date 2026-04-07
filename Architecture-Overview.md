@@ -67,9 +67,18 @@ As shown in the pipeline diagram, there are 6 distinct tasks:
 Each managed node follows the standard ROS 2 lifecycle:
  
 ```
-Unconfigured ──configure──▶ Inactive ──activate──▶ Active
-                                ◀──deactivate──        │
-     ◀─────────────cleanup─────────────────────────────┘
+┌──────────────┐   configure   ┌──────────────┐   activate    ┌──────────────┐
+│ Unconfigured │──────────────▶│   Inactive   │─────────────▶│    Active    │
+└──────────────┘               └──────────────┘               └──────────────┘
+                                      ▲                               │
+                                      │         deactivate            │
+                                      └───────────────────────────────┘
+                                      │
+                               cleanup│
+                                      ▼
+                               ┌──────────────┐
+                               │ Unconfigured │
+                               └──────────────┘
 ```
  
 The dispatcher controls these transitions automatically based on the requested task. See [Lifecycle Node System](Lifecycle-Node-System) for details on eager vs lazy loading.
