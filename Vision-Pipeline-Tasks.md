@@ -181,3 +181,66 @@ Table Pose Found: [x: 0.000, y: 0.000, z: 0.583 (Height)]
 ```bash
 ros2 run perception brain_client table_height
 ```
+
+## Pickable And Not Pickable Objects
+- PICKABLE_CLASSES = {'motor', 'motor_grip', 'speaker', 'unit'}
+- NON_PICKABLE_CLASSES = {'assembly', 'enclosure', 'wire_plug'} 
+
+<img width="534" height="295" alt="pick" src="https://github.com/user-attachments/assets/9eedbd7f-5137-4d7b-8287-e859b83c5ae8" />
+
+
+## Extra - Voice-Controlled ROS2 Perception Dispatcher
+<img width="800" alt="voice_detection" src="https://github.com/user-attachments/assets/094d92b1-719b-4b66-b65f-e44706b30e35" />
+
+This system provides a voice-interface bridge between a user and a **ROS2 Perception Pipeline**. It uses **ElevenLabs** for high-fidelity speech-to-text and **Google Gemini** to parse natural language into structured robotic tasks. You can use this instead of typing all the Action Server commands manually or if you dont want to use the brain_client.py
+
+## 🚀 Overview
+The dispatcher follows a three-step pipeline:
+1.  **Capture:** Audio is recorded via a local mic, a network relay (Windows to Linux), or a file.
+2.  **Transcribe & Understand:** Audio is converted to text, then Gemini extracts a specific JSON intent.
+3.  **Act:** The structured intent is sent as a goal to a ROS2 Action Server (`RunVision`).
+
+---
+
+## 🛠 Setup
+
+### 1. Dependencies
+Ensure you have the following Python packages installed:
+```bash
+pip install rclpy elevenlabs google-generativeai numpy sounddevice soundfile
+```
+
+### 2. Environment variables
+```bash
+export ELEVENLABS_API_KEY="your_key_here"
+export GEMINI_API_KEY="your_key_here"
+```
+
+### Usuage Guide
+
+**Mode 1: Local Microphone**
+Use this if your microphone is directly connected to the ROS2 machine.
+
+```bash
+python3 voice_dispatcher.py
+```
+
+**Mode 2: Windows Relay (Network Mic)**
+Use this if you are using a Windows machine to stream audio to a Linux/ROS2 target via Tailscale/UDP.
+
+Start the Linux Relay:
+
+```bash
+ffmpeg -y -f s16le -ar 16000 -ac 1 -i udp://0.0.0.0:4444 -f s16le -ar 16000 -ac 1 /tmp/mic_pipe
+```
+
+```bash
+python3 voice_dispatcher.py --relay
+```
+
+**Mode 3: Audio File**
+Process a pre-recorded command and exit.
+
+```bash
+python3 voice_dispatcher.py --audio my_command.wav
+```
