@@ -62,7 +62,7 @@ As shown in the pipeline diagram, there are 6 distinct tasks:
  
 ---
  
-## Lifecycle State Machine (FIX THIS)
+## Lifecycle State Machine
  
 Each managed node follows the standard ROS 2 lifecycle:
  
